@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dil Müfredatı — Temel'den C2'ye</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dil Müfredatı</h1>
+    <div class="tag">Temel (A1-A2) → Zamanlar & Dil Bilgisi (A1→C2) → Akademik → Mühendislik  ·  + Almanca A1→B1</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tabbtn fnd active" onclick="showTab('fnd')">🔤 Temel</button>
+    <button class="tabbtn tn" onclick="showTab('tn')">⏰ Zamanlar</button>
+    <button class="tabbtn gm" onclick="showTab('gm')">📖 Dil Bilgisi</button>
+    <button class="tabbtn ac" onclick="showTab('ac')">🎓 Akademik</button>
+    <button class="tabbtn eng" onclick="showTab('eng')">⚙️ Mühendislik</button>
+    <button class="tabbtn de" onclick="showTab('de')">🇩🇪 Almanca</button>
+    <button class="tabbtn p1" onclick="showTab('p1')">🧩 İngilizce A1→A2</button>
+    <button class="tabbtn p2" onclick="showTab('p2')">🚀 İngilizce A2→B1</button>
+    <button class="tabbtn p3" onclick="showTab('p3')">📈 İngilizce B1→B2</button>
+    <button class="tabbtn p4" onclick="showTab('p4')">🏔️ İngilizce B2→C1</button>
+    <button class="tabbtn p5" onclick="showTab('p5')">👑 İngilizce C1→C2</button>
+    <button class="tabbtn dp1" onclick="showTab('dp1')">🇩🇪 Almanca A1→A2</button>
+    <button class="tabbtn dp2" onclick="showTab('dp2')">🇩🇪 Almanca A2→B1</button>
+    <button class="tabbtn dp3" onclick="showTab('dp3')">🇩🇪 Almanca B1→B2</button>
+    <button class="tabbtn dp4" onclick="showTab('dp4')">🇩🇪 Almanca B2→C1</button>
+    <button class="tabbtn dp5" onclick="showTab('dp5')">🇩🇪 Almanca C1→C2</button>
+  </div>
+
+  <div class="note" id="noteFnd">
+    <b>Neden bu bölüm var:</b> Zamanlar/Dil Bilgisi bölümlerine geçmeden önce temelin sağlam olduğundan emin olmak önemlidir. Bu temel kelime bankasını hızlıca gözden geçir: biliyorsan atla, bilmiyorsan Anki'ye ekle.
+  </div>
+  <div class="note hidden" id="noteTn">
+    <b>Nasıl kullanılır:</b> Bu bölüm İngilizce'nin <b>tüm zamanlarını</b> A1'den C2'ye kadar sırayla işler. Her seviye bir öncekinin üzerine inşa edilir — atlamadan sırayla ilerle. Her gün: kural, örnek cümle, ilgili kelime/zarf seti. Kutucuğu işaretle, ilerlemeni takip et.
+  </div>
+  <div class="note hidden" id="noteGm">
+    <b>Nasıl kullanılır:</b> Bu bölüm zamanlar dışındaki <b>tüm gramer konularını</b> A1'den C2'ye kadar kapsar: artikeller, modal fiiller, koşul cümleleri, edilgen çatı, dolaylı anlatım, ve C1-C2 seviyesine özgü ileri yapılar (inversion, cleft sentences, subjunctive, nominalization vb). 37 gün — sabırla, seviye seviye ilerle.
+  </div>
+  <div class="note hidden" id="noteAc">
+    <b>Neden bu bölüm var:</b> Yurtdışı yüksek lisans, IELTS Academic ve makale/rapor yazımı günlük İngilizceden farklı bir dağarcık ister. Bu bölüm akademik kelime setlerinin yanında <b>makale yapısı kalıplarını</b> (giriş/tez/kanıt/karşı-görüş/sonuç), <b>hedge (temkinli ifade) dilini</b> ve akademik kolokasyonları da içeriyor — bir makale/deneme yazarken elini kolunu bağlayan "nasıl başlarım" sorununu çözer.
+  </div>
+  <div class="note hidden" id="noteEng">
+    <b>Neden bu bölüm var:</b> Genel İngilizce mühendislik terminolojisini karşılamaz. Bu bölüm üç alana özel kelime setleri içeriyor: Bilgisayar Mühendisliği, Elektrik-Elektronik Mühendisliği (senin alanın) ve Endüstri Mühendisliği. Proje raporların, staj/iş görüşmelerin ve akademik yazıların için doğrudan kullanılabilir.
+  </div>
+  <div class="note hidden" id="noteDe">
+    <b>Nasıl kullanılır:</b> A1 seviyesinden başlayıp bu müfredat seni B1'e taşıyacak şekilde kuruldu. Almancada isimlerin cinsiyeti (der/die/das) kuralsızdır — her ismi <b>artikeliyle birlikte</b> ezberle, asla artikelsiz öğrenme. Günde ~8-10 isim + o günün grameri yeter.
+  </div>
+  <div class="note hidden" id="noteP1">
+    <b>🧩 İngilizce A1 → A2 Geçiş Planı:</b> Bu, 15 günlük işaretlenebilir bir yol haritasıdır — Zamanlar ve Dil Bilgisi sekmelerindeki A1-A2 konularına sırayla işaret eder ve tekrar günleriyle pekiştirir. İçerik burada tekrar edilmez, "Kaynağa git" ile o güne atlarsın.
+  </div>
+  <div class="note hidden" id="noteP2">
+    <b>🚀 İngilizce A2 → B1 Geçiş Planı:</b> B1 seviyesinin tüm zaman ve modal/koşul yapılarını 15 günde bitirmen için sıralanmış işaretlenebilir plan.
+  </div>
+  <div class="note hidden" id="noteP3">
+    <b>📈 İngilizce B1 → B2 Geçiş Planı:</b> B2 seviyesinin ileri zaman ve gramer yapılarını 15 günde bitirmen için sıralanmış işaretlenebilir plan.
+  </div>
+  <div class="note hidden" id="noteP4">
+    <b>🏔️ İngilizce B2 → C1 Geçiş Planı:</b> C1 seviyesinin anlatı zamanları ve ileri gramer yapılarını 15 günde bitirmen için sıralanmış işaretlenebilir plan.
+  </div>
+  <div class="note hidden" id="noteP5">
+    <b>👑 İngilizce C1 → C2 Geçiş Planı:</b> C2'nin az sayıdaki ama en ileri konularını derinlemesine pratikle taçlandırman için sıralanmış işaretlenebilir plan.
+  </div>
+  <div class="note hidden" id="noteDp1">
+    <b>🇩🇪 Almanca A1 → A2 Geçiş Planı:</b> Almanca sekmesindeki A1-A2 günlerine sırayla işaret eden 15 günlük işaretlenebilir plan.
+  </div>
+  <div class="note hidden" id="noteDp2">
+    <b>🇩🇪 Almanca A2 → B1 Geçiş Planı:</b> Dativ, Perfekt ve B1 yapılarını 15 günde bitirmen için sıralanmış işaretlenebilir plan.
+  </div>
+  <div class="note hidden" id="noteDp3">
+    <b>🇩🇪 Almanca B1 → B2 Geçiş Planı:</b> B1 konularının pekiştirilmesi + bağımsız B2 pratiğinden oluşan 15 günlük plan.
+  </div>
+  <div class="note hidden" id="noteDp4">
+    <b>🇩🇪 Almanca B2 → C1 Geçiş Planı:</b> Bağımsız çalışma çerçevesi — bu seviye için müfredatta henüz tam ders içeriği yok.
+  </div>
+  <div class="note hidden" id="noteDp5">
+    <b>🇩🇪 Almanca C1 → C2 Geçiş Planı:</b> Bağımsız çalışma çerçevesi — bu seviye için müfredatta henüz tam ders içeriği yok.
+  </div>
+
+  <div class="progress-wrap tn hidden" id="progTn">
+    <div class="lbl">Zamanlar ilerleme</div><div class="bar"><div id="barTn" style="width:0%"></div></div><div class="pct" id="pctTn">0/16</div>
+  </div>
+  <div class="progress-wrap gm hidden" id="progGm" style="border-color:#4a3578">
+    <div class="lbl">Dil Bilgisi ilerleme</div><div class="bar"><div id="barGm" style="width:0%"></div></div><div class="pct" id="pctGm">0/37</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progDe">
+    <div class="lbl">Almanca ilerleme</div><div class="bar"><div id="barDe" style="width:0%"></div></div><div class="pct" id="pctDe">0/20</div>
+  </div>
+  <div class="progress-wrap tn hidden" id="progP1">
+    <div class="lbl">İngilizce A1→A2 ilerleme</div><div class="bar"><div id="barP1" style="width:0%"></div></div><div class="pct" id="pctP1">0/15</div>
+  </div>
+  <div class="progress-wrap gm hidden" id="progP2" style="border-color:#4a3578">
+    <div class="lbl">İngilizce A2→B1 ilerleme</div><div class="bar"><div id="barP2" style="width:0%"></div></div><div class="pct" id="pctP2">0/15</div>
+  </div>
+  <div class="progress-wrap tn hidden" id="progP3">
+    <div class="lbl">İngilizce B1→B2 ilerleme</div><div class="bar"><div id="barP3" style="width:0%"></div></div><div class="pct" id="pctP3">0/15</div>
+  </div>
+  <div class="progress-wrap gm hidden" id="progP4" style="border-color:#4a3578">
+    <div class="lbl">İngilizce B2→C1 ilerleme</div><div class="bar"><div id="barP4" style="width:0%"></div></div><div class="pct" id="pctP4">0/15</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progP5">
+    <div class="lbl">İngilizce C1→C2 ilerleme</div><div class="bar"><div id="barP5" style="width:0%"></div></div><div class="pct" id="pctP5">0/15</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progDp1">
+    <div class="lbl">Almanca A1→A2 ilerleme</div><div class="bar"><div id="barDp1" style="width:0%"></div></div><div class="pct" id="pctDp1">0/15</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progDp2">
+    <div class="lbl">Almanca A2→B1 ilerleme</div><div class="bar"><div id="barDp2" style="width:0%"></div></div><div class="pct" id="pctDp2">0/15</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progDp3">
+    <div class="lbl">Almanca B1→B2 ilerleme</div><div class="bar"><div id="barDp3" style="width:0%"></div></div><div class="pct" id="pctDp3">0/15</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progDp4">
+    <div class="lbl">Almanca B2→C1 ilerleme</div><div class="bar"><div id="barDp4" style="width:0%"></div></div><div class="pct" id="pctDp4">0/15</div>
+  </div>
+  <div class="progress-wrap de hidden" id="progDp5">
+    <div class="lbl">Almanca C1→C2 ilerleme</div><div class="bar"><div id="barDp5" style="width:0%"></div></div><div class="pct" id="pctDp5">0/15</div>
+  </div>
+
+  <div id="fndPane"></div>
+  <div id="tnPane" class="hidden"></div>
+  <div id="gmPane" class="hidden"></div>
+  <div id="acPane" class="hidden"></div>
+  <div id="engPane" class="hidden"></div>
+  <div id="dePane" class="hidden"></div>
+  <div id="p1Pane" class="hidden"></div>
+  <div id="p2Pane" class="hidden"></div>
+  <div id="p3Pane" class="hidden"></div>
+  <div id="p4Pane" class="hidden"></div>
+  <div id="p5Pane" class="hidden"></div>
+  <div id="dp1Pane" class="hidden"></div>
+  <div id="dp2Pane" class="hidden"></div>
+  <div id="dp3Pane" class="hidden"></div>
+  <div id="dp4Pane" class="hidden"></div>
+  <div id="dp5Pane" class="hidden"></div>
+
+  <footer>Kariyer &amp; dil yolculuğu için hazırlandı</footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
