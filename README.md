@@ -9,8 +9,9 @@ kelime setleri ve seviye geçişleri için gün gün işaretlenebilir çalışma
 `index.html` dosyasını herhangi bir tarayıcıda açman yeterli. Kurulum ya da build
 adımı yok — düz HTML/CSS/JS.
 
-İşaretlediğin kutucuklar ve ilerleme çubukları sayfa yenilenince sıfırlanır
-(tarayıcı deposu kullanılmıyor).
+İşaretlediğin kutucuklar ve ilerleme çubukları taşıyıcının `localStorage`'ında
+saklanır — sayfa yenilense de kaybolmaz, sadece o cihaza/tarayıcıya özeldir ve
+hiçbir sunucuya gönderilmez. Footer'daki "İlerlemeyi Sıfırla" ile temizlenebilir.
 
 ## Yapı
 

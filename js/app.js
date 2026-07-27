@@ -166,6 +166,36 @@ const totals = { tn: TENSES_DAYS.length, gm: GRAMMAR_DAYS.length, de: DE_DAYS.le
   dp1:15, dp2:15, dp3:15, dp4:15, dp5:15 };
 const idSuffix = { tn:"Tn", gm:"Gm", de:"De", p1:"P1", p2:"P2", p3:"P3", p4:"P4", p5:"P5",
   dp1:"Dp1", dp2:"Dp2", dp3:"Dp3", dp4:"Dp4", dp5:"Dp5" };
+
+const STORAGE_KEY = "dilMufredatiProgress";
+function saveState(){
+  const out = {};
+  Object.keys(state).forEach(lang=> out[lang] = [...state[lang]]);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+}
+function loadState(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    Object.keys(state).forEach(lang=>{
+      if(Array.isArray(raw[lang])) state[lang] = new Set(raw[lang]);
+    });
+  }catch(e){ /* bozuk veri varsa boş state ile devam et */ }
+}
+function applyRestoredState(){
+  Object.keys(state).forEach(lang=>{
+    state[lang].forEach(day=>{
+      const chk = document.getElementById(`chk-${lang}-${day}`);
+      const row = document.getElementById(`${lang}-day-${day}`);
+      if(chk) chk.classList.add("on");
+      if(row) row.classList.add("done");
+    });
+  });
+}
+function resetProgress(){
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
 function toggle(lang, day){
   const set = state[lang];
   const nowOn = !set.has(day);
@@ -174,6 +204,7 @@ function toggle(lang, day){
   document.getElementById(`${lang}-day-${day}`).classList.toggle("done");
   updateProgress(lang);
   if(dayLevel[lang] && dayLevel[lang][day]!==undefined) updateLevelProgress(lang, dayLevel[lang][day]);
+  saveState();
 }
 function updateLevelProgress(lang, level){
   const total = levelTotals[lang][level] || 0;
@@ -212,5 +243,8 @@ function showTab(tab){
   });
 }
 
+loadState();
 renderFoundation(); renderTenses(); renderGrammar(); renderAcademic(); renderEngineering(); renderDe(); renderAllPlans();
+applyRestoredState();
 ["tn","gm","de","p1","p2","p3","p4","p5","dp1","dp2","dp3","dp4","dp5"].forEach(updateProgress);
+["tn","gm"].forEach(lang=> Object.keys(levelTotals[lang]).forEach(lv=> updateLevelProgress(lang, lv)));
