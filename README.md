@@ -1,3 +1,5 @@
+## Demo
+https://beriltatli.github.io/dil-mufredati/
 # Dil Müfredatı
 
 İngilizce (A1–C2) ve Almanca (A1–B1) için kendi kendime çalışırken kullandığım
